@@ -1,0 +1,2070 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ikram Automotive | Luxury Automotive Service & Engineering</title>
+    <meta
+      name="description"
+      content="Ikram Automotive — Premium luxury automotive service, diagnostics, and precision engineering. Experience world-class car care with real-time tracking and elite mechanics."
+    />
+    <meta
+      name="keywords"
+      content="luxury automotive, car service, engine repair, diagnostics, brake service, oil change, tire service, electrical repair"
+    />
+    <!-- Google Fonts: Inter & Geist -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@100..900&family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Chart.js for premium analytics visualizations -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body class="dark-theme">
+    <!-- DEMO TOOLBAR: Floating UI/UX presentation controller -->
+    <div id="demo-toolbar" class="demo-toolbar">
+      <div class="toolbar-brand">
+        <i data-lucide="shield-check" class="brand-glow-icon"></i>
+        <span>IKRAM PRESENTATION DECK</span>
+      </div>
+      <div class="toolbar-controls">
+        <span class="control-label">Active Screen:</span>
+        <select id="screen-selector" class="toolbar-select">
+          <optgroup label="Customer Facing Pages">
+            <option value="landing">1. Home Page</option>
+            <option value="services">2. Services Page</option>
+            <option value="about">3. About Page</option>
+            <option value="contact">4. Contact Page</option>
+            <option value="tracking">5. Order Tracking Portal</option>
+            <option value="login">6. Admin/Mechanic Login</option>
+          </optgroup>
+          <optgroup label="Internal Enterprise Portal">
+            <option value="admin-dashboard" selected>5. Admin Dashboard</option>
+            <option value="customer-mgmt">6. Customer Management</option>
+            <option value="order-mgmt">7. Order Management (Kanban)</option>
+            <option value="mechanic-dashboard">8. Mechanic Workspace</option>
+            <option value="analytics">9. Analytics & Reports</option>
+          </optgroup>
+        </select>
+        <div class="toolbar-divider"></div>
+        <button
+          id="toggle-responsive"
+          class="toolbar-btn"
+          title="Toggle Responsive Device Wrapper"
+        >
+          <i data-lucide="tablet-smartphone"></i>
+          <span>Simulate Mobile View</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- MAIN SHELL / DEVICE WRAPPER -->
+    <div id="app-viewport" class="viewport-desktop">
+      <div id="device-container" class="device-frame">
+        <!-- MOBILE DEVICE ONLY METADATA BAR (SIMULATOR HEADER) -->
+        <div class="device-notch-header">
+          <div class="device-time">09:41</div>
+          <div class="device-notch"></div>
+          <div class="device-status-icons">
+            <i data-lucide="signal" class="mobile-icon"></i>
+            <i data-lucide="wifi" class="mobile-icon"></i>
+            <i data-lucide="battery" class="mobile-icon"></i>
+          </div>
+        </div>
+
+        <!-- PUBLIC LAYOUT (Header & Footer wrapper for Landing, Services, Tracking) -->
+        <div id="public-layout" class="view-layout hidden">
+          <header class="public-header">
+            <div class="header-logo">
+              <i data-lucide="gauge" class="logo-accent"></i>
+              <span>IKRAM<span class="accent-text">AUTOMOTIVE</span></span>
+            </div>
+            <nav class="public-nav">
+              <a
+                href="#"
+                class="nav-link active"
+                data-view="landing"
+                onclick="switchView('landing')"
+                >Home</a
+              >
+              <a
+                href="#"
+                class="nav-link"
+                data-view="services"
+                onclick="switchView('services')"
+                >Services</a
+              >
+              <a
+                href="#"
+                class="nav-link"
+                data-view="about"
+                onclick="switchView('about')"
+                >About</a
+              >
+              <a
+                href="#"
+                class="nav-link"
+                data-view="contact"
+                onclick="switchView('contact')"
+                >Contact</a
+              >
+              <a
+                href="#"
+                class="nav-link"
+                data-view="tracking"
+                onclick="switchView('tracking')"
+                >Track Order</a
+              >
+            </nav>
+            <div class="header-actions">
+              <button class="btn btn-outline" onclick="switchView('login')">
+                Client Login
+              </button>
+              <button class="btn btn-primary" onclick="switchView('tracking')">
+                Track Service
+              </button>
+            </div>
+            <button class="mobile-menu-toggle" onclick="toggleMobileNav()">
+              <i data-lucide="menu"></i>
+            </button>
+          </header>
+
+          <!-- MOBILE NAV DRAWER -->
+          <div id="mobile-nav-drawer" class="mobile-nav-drawer hidden">
+            <div class="drawer-header">
+              <span class="logo-text">IKRAM AUTOMOTIVE</span>
+              <button class="close-btn" onclick="toggleMobileNav()">
+                <i data-lucide="x"></i>
+              </button>
+            </div>
+            <div class="drawer-links">
+              <a
+                href="#"
+                class="drawer-link"
+                onclick="
+                  switchView('landing');
+                  toggleMobileNav();
+                "
+                >Home</a
+              >
+              <a
+                href="#"
+                class="drawer-link"
+                onclick="
+                  switchView('services');
+                  toggleMobileNav();
+                "
+                >Services</a
+              >
+              <a
+                href="#"
+                class="drawer-link"
+                onclick="
+                  switchView('about');
+                  toggleMobileNav();
+                "
+                >About</a
+              >
+              <a
+                href="#"
+                class="drawer-link"
+                onclick="
+                  switchView('contact');
+                  toggleMobileNav();
+                "
+                >Contact</a
+              >
+              <a
+                href="#"
+                class="drawer-link"
+                onclick="
+                  switchView('tracking');
+                  toggleMobileNav();
+                "
+                >Track Order</a
+              >
+              <a
+                href="#"
+                class="drawer-link"
+                onclick="
+                  switchView('login');
+                  toggleMobileNav();
+                "
+                >Portal Access</a
+              >
+            </div>
+          </div>
+
+          <main class="public-content">
+            <!-- 1. LANDING PAGE VIEW -->
+            <section id="view-landing" class="subview hidden">
+              <!-- Hero Section -->
+              <div class="hero-section">
+                <div class="hero-overlay"></div>
+                <div class="hero-grid">
+                  <div class="hero-text-content">
+                    <div class="hero-badge">
+                      <span class="pulse-indicator"></span>
+                      <span>Silicon-Valley Grade Workshop Diagnostics</span>
+                    </div>
+                    <h1 class="hero-title">
+                      Next-Gen Automotive <br /><span class="gradient-text"
+                        >Precision & Engineering</span
+                      >
+                    </h1>
+                    <p class="hero-subtitle">
+                      Experience a luxury automotive service platform designed
+                      for hyper-cars, performance EVs, and enterprise fleet
+                      networks. Fully transparent, real-time tracking, and elite
+                      mechanics.
+                    </p>
+                    <div class="hero-actions-row">
+                      <button
+                        class="btn btn-primary btn-lg"
+                        onclick="switchView('services')"
+                      >
+                        <span>Explore Services</span>
+                        <i data-lucide="arrow-right"></i>
+                      </button>
+                      <button
+                        class="btn btn-outline btn-lg"
+                        onclick="switchView('tracking')"
+                      >
+                        <i data-lucide="search"></i>
+                        <span>Track Live Service</span>
+                      </button>
+                    </div>
+                    <div class="hero-stats">
+                      <div class="stat-pill">
+                        <span class="stat-number">4.96</span>
+                        <span class="stat-label">Google Rating</span>
+                      </div>
+                      <div class="stat-pill">
+                        <span class="stat-number" id="stats-bays">08</span>
+                        <span class="stat-label">Active Diagnostics</span>
+                      </div>
+                      <div class="stat-pill">
+                        <span class="stat-number">12k+</span>
+                        <span class="stat-label">Supercars Serviced</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="hero-visual-content">
+                    <div class="glass-card telemetry-card">
+                      <div class="telemetry-header">
+                        <div class="status-indicator-green"></div>
+                        <span>LIVE DIAGNOSTIC BAY #04</span>
+                        <span class="engine-rpm">RPM: 4,120</span>
+                      </div>
+                      <div class="telemetry-vehicle">
+                        Porsche 911 GT3 RS (2023)
+                      </div>
+                      <div class="sparkline-container">
+                        <canvas id="heroSparkline" height="80"></canvas>
+                      </div>
+                      <div class="telemetry-stats">
+                        <div class="tele-stat">
+                          <span class="tele-label">Oil Temp</span>
+                          <span class="tele-val text-orange">104°C</span>
+                        </div>
+                        <div class="tele-stat">
+                          <span class="tele-label">ECU Status</span>
+                          <span class="tele-val text-green">Optimal</span>
+                        </div>
+                        <div class="tele-stat">
+                          <span class="tele-label">Active Error Codes</span>
+                          <span class="tele-val text-muted">0</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="hero-bg-glow"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Info / Stats Grid -->
+              <div class="section-container">
+                <div class="section-header text-center">
+                  <h2 class="section-title">
+                    Engineered For Luxury & High-Performance
+                  </h2>
+                  <p class="section-subtitle">
+                    We bridge the gap between traditional mechanical engineering
+                    and modern automotive software diagnostics.
+                  </p>
+                </div>
+                <div class="grid-3">
+                  <div class="glass-card feature-card">
+                    <div class="feature-icon">
+                      <i data-lucide="cpu" class="text-orange"></i>
+                    </div>
+                    <h3>Advanced OBD-III Telematics</h3>
+                    <p>
+                      Our workshop interfaces pull vehicle diagnostic signals
+                      instantly, projecting updates straight to your mobile
+                      client portal.
+                    </p>
+                  </div>
+                  <div class="glass-card feature-card">
+                    <div class="feature-icon">
+                      <i data-lucide="shield-check" class="text-orange"></i>
+                    </div>
+                    <h3>Elite Factory-Trained Staff</h3>
+                    <p>
+                      Every mechanic is certified in high-voltage EV networks,
+                      forced-induction systems, and advanced electronic
+                      calibrations.
+                    </p>
+                  </div>
+                  <div class="glass-card feature-card">
+                    <div class="feature-icon">
+                      <i data-lucide="activity" class="text-orange"></i>
+                    </div>
+                    <h3>Digital Worklogs & Transparency</h3>
+                    <p>
+                      Real-time video/photo updates and automated estimation
+                      approvals prevent invoice surprises. You see what we see.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Testimonials Carousel -->
+              <div class="section-container bg-subtle">
+                <div class="section-header text-center">
+                  <h2 class="section-title">What Our Collectors Say</h2>
+                  <p class="section-subtitle">
+                    Read firsthand reviews from luxury car collectors, everyday
+                    drivers, and enterprise partners.
+                  </p>
+                </div>
+                <div class="testimonial-slider-container">
+                  <div class="testimonial-slider" id="testimonial-slider">
+                    <!-- Populated dynamically via JS -->
+                  </div>
+                  <div class="testimonial-controls">
+                    <button class="slider-btn" id="prev-test">
+                      <i data-lucide="chevron-left"></i>
+                    </button>
+                    <button class="slider-btn" id="next-test">
+                      <i data-lucide="chevron-right"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Before / After Slider Section -->
+              <div class="section-container">
+                <div class="section-header text-center">
+                  <h2 class="section-title">Obsessive Attention to Detail</h2>
+                  <p class="section-subtitle">
+                    Drag the slider to preview our meticulous detailing and
+                    precision engine restoration work.
+                  </p>
+                </div>
+                <div class="slider-comparison-box">
+                  <div
+                    class="before-after-container"
+                    id="before-after-container"
+                  >
+                    <div
+                      class="img background-img"
+                      style="
+                        background-image: url(&quot;https://images.unsplash.com/photo-1617886903355-9354be5893e9?q=80&w=1200&quot;);
+                      "
+                    ></div>
+                    <div
+                      class="img foreground-img"
+                      id="foreground-img"
+                      style="
+                        background-image: url(&quot;https://images.unsplash.com/photo-1486006920555-c77dce18193b?q=80&w=1200&quot;);
+                      "
+                    ></div>
+                    <input
+                      type="range"
+                      min="1"
+                      max="100"
+                      value="50"
+                      class="slider-comparison-input"
+                      id="before-after-slider"
+                    />
+                    <div
+                      class="slider-comparison-button"
+                      id="slider-button"
+                    ></div>
+                    <div class="label-before">DIRTY / DISASSEMBLED</div>
+                    <div class="label-after">TUNED & DETAILED</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Showcase Garage Section -->
+              <div class="section-container">
+                <div class="section-header text-center">
+                  <h2 class="section-title">Active Workbays & Gallery</h2>
+                  <p class="section-subtitle">
+                    Live camera snapshots from our high-end workshop and
+                    showroom environment.
+                  </p>
+                </div>
+                <div class="grid-4 gallery-grid">
+                  <div class="gallery-item-wrap">
+                    <img
+                      src="https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?q=80&w=600"
+                      alt="Porsche 911 on hoist"
+                    />
+                    <div class="gallery-overlay">Bay 01 - Dyno Diagnostics</div>
+                  </div>
+                  <div class="gallery-item-wrap">
+                    <img
+                      src="https://images.unsplash.com/photo-1617886903355-9354be5893e9?q=80&w=600"
+                      alt="Engine detailed rebuilt"
+                    />
+                    <div class="gallery-overlay">Bay 02 - Cylinder Rebuild</div>
+                  </div>
+                  <div class="gallery-item-wrap">
+                    <img
+                      src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?q=80&w=600"
+                      alt="Supercar diagnostic telemetry"
+                    />
+                    <div class="gallery-overlay">Diagnostics - ECU Flash</div>
+                  </div>
+                  <div class="gallery-item-wrap">
+                    <img
+                      src="https://images.unsplash.com/photo-1580273916550-e323be2ae537?q=80&w=600"
+                      alt="Tesla high voltage setup"
+                    />
+                    <div class="gallery-overlay">
+                      Bay 03 - EV Battery Cell Repair
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- 3B. ABOUT PAGE VIEW -->
+            <section id="view-about" class="subview hidden">
+              <!-- About Hero -->
+              <div class="about-hero-section">
+                <div class="about-hero-overlay"></div>
+                <div class="about-hero-content">
+                  <div class="hero-badge">
+                    <span class="pulse-indicator"></span>
+                    <span>Our Story & Heritage</span>
+                  </div>
+                  <h1 class="about-hero-title">
+                    Crafting Automotive <br /><span class="gradient-text"
+                      >Excellence Since 2008</span
+                    >
+                  </h1>
+                  <p class="about-hero-subtitle">
+                    From a modest two-bay workshop to a state-of-the-art
+                    diagnostic powerhouse — Ikram Automotive is where passion
+                    meets precision engineering.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Mission & Vision -->
+              <div class="section-container">
+                <div class="about-mission-grid">
+                  <div class="glass-card about-mission-card">
+                    <div class="mission-icon-wrap">
+                      <i data-lucide="target" class="text-orange"></i>
+                    </div>
+                    <h3>Our Mission</h3>
+                    <p>
+                      To redefine automotive service through cutting-edge
+                      diagnostics, transparent processes, and an unwavering
+                      commitment to mechanical perfection — delivering Silicon
+                      Valley-grade technology to every vehicle we touch.
+                    </p>
+                  </div>
+                  <div class="glass-card about-mission-card">
+                    <div class="mission-icon-wrap">
+                      <i data-lucide="eye" class="text-orange"></i>
+                    </div>
+                    <h3>Our Vision</h3>
+                    <p>
+                      To be the most trusted luxury automotive service platform
+                      in the nation — where collectors, enthusiasts, and
+                      everyday drivers experience world-class care with full
+                      digital transparency and real-time insights.
+                    </p>
+                  </div>
+                  <div class="glass-card about-mission-card">
+                    <div class="mission-icon-wrap">
+                      <i data-lucide="gem" class="text-orange"></i>
+                    </div>
+                    <h3>Our Values</h3>
+                    <p>
+                      Precision over speed. Transparency over shortcuts. Every
+                      bolt torqued to spec, every diagnostic code traced to root
+                      cause. We treat every vehicle as if it were our own prized
+                      collection piece.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Achievement Stats -->
+              <div class="section-container bg-subtle">
+                <div class="about-stats-grid">
+                  <div class="about-stat-item">
+                    <span class="about-stat-number" data-count="12000"
+                      >12,000+</span
+                    >
+                    <span class="about-stat-label">Vehicles Serviced</span>
+                  </div>
+                  <div class="about-stat-item">
+                    <span class="about-stat-number" data-count="17">17+</span>
+                    <span class="about-stat-label">Years of Excellence</span>
+                  </div>
+                  <div class="about-stat-item">
+                    <span class="about-stat-number" data-count="98">98.2%</span>
+                    <span class="about-stat-label">Customer Satisfaction</span>
+                  </div>
+                  <div class="about-stat-item">
+                    <span class="about-stat-number" data-count="24">24</span>
+                    <span class="about-stat-label">Certified Technicians</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Timeline -->
+              <div class="section-container">
+                <div class="section-header text-center">
+                  <h2 class="section-title">Our Journey</h2>
+                  <p class="section-subtitle">
+                    Key milestones in Ikram Automotive's relentless pursuit of
+                    automotive excellence.
+                  </p>
+                </div>
+                <div class="about-timeline">
+                  <div class="timeline-line"></div>
+                  <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content glass-card">
+                      <span class="timeline-year">2008</span>
+                      <h4>The Beginning</h4>
+                      <p>
+                        Founded as a two-bay independent workshop, specializing
+                        in European sports car maintenance and performance
+                        tuning.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="timeline-item right">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content glass-card">
+                      <span class="timeline-year">2012</span>
+                      <h4>First Major Expansion</h4>
+                      <p>
+                        Expanded to 8 service bays with OEM-level diagnostics
+                        equipment. Added dedicated EV and hybrid service
+                        capabilities.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content glass-card">
+                      <span class="timeline-year">2016</span>
+                      <h4>Digital Transformation</h4>
+                      <p>
+                        Launched proprietary real-time customer portal, OBD-III
+                        telemetry integration, and transparent digital work
+                        logs.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="timeline-item right">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content glass-card">
+                      <span class="timeline-year">2020</span>
+                      <h4>Hypercar Certification</h4>
+                      <p>
+                        Became factory-authorized service center for Porsche,
+                        McLaren, and Lamborghini. Added dyno testing and
+                        forced-induction labs.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content glass-card">
+                      <span class="timeline-year">2024</span>
+                      <h4>Industry Recognition</h4>
+                      <p>
+                        Named "Top Independent Service Center" by Automotive
+                        Excellence Awards. Launched enterprise fleet management
+                        platform.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Team Section -->
+              <div class="section-container bg-subtle">
+                <div class="section-header text-center">
+                  <h2 class="section-title">Master Technicians</h2>
+                  <p class="section-subtitle">
+                    Factory-trained, OEM-certified engineers who treat every
+                    vehicle with surgical precision.
+                  </p>
+                </div>
+                <div class="grid-4 team-grid">
+                  <div class="glass-card team-card">
+                    <div class="team-avatar">
+                      <i data-lucide="user" class="team-avatar-icon"></i>
+                    </div>
+                    <h4>Alex Mercer</h4>
+                    <span class="team-role">Senior Master Technician</span>
+                    <span class="team-spec"
+                      >Forced Induction & Turbo Systems</span
+                    >
+                    <div class="team-stats">
+                      <span>98% Efficiency</span>
+                      <span>1,200+ Jobs</span>
+                    </div>
+                  </div>
+                  <div class="glass-card team-card">
+                    <div class="team-avatar">
+                      <i data-lucide="user" class="team-avatar-icon"></i>
+                    </div>
+                    <h4>Marcus Vance</h4>
+                    <span class="team-role">EV Specialist</span>
+                    <span class="team-spec"
+                      >High Voltage & Battery Systems</span
+                    >
+                    <div class="team-stats">
+                      <span>94% Efficiency</span>
+                      <span>850+ Jobs</span>
+                    </div>
+                  </div>
+                  <div class="glass-card team-card">
+                    <div class="team-avatar">
+                      <i data-lucide="user" class="team-avatar-icon"></i>
+                    </div>
+                    <h4>Lucas Sterling</h4>
+                    <span class="team-role">Drivetrain Lead</span>
+                    <span class="team-spec"
+                      >Performance Gearboxes & Clutch</span
+                    >
+                    <div class="team-stats">
+                      <span>96% Efficiency</span>
+                      <span>1,050+ Jobs</span>
+                    </div>
+                  </div>
+                  <div class="glass-card team-card">
+                    <div class="team-avatar">
+                      <i data-lucide="user" class="team-avatar-icon"></i>
+                    </div>
+                    <h4>Elena Thorne</h4>
+                    <span class="team-role">Chassis & Suspension</span>
+                    <span class="team-spec"
+                      >Suspension Geometry & Alignment</span
+                    >
+                    <div class="team-stats">
+                      <span>91% Efficiency</span>
+                      <span>780+ Jobs</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Workshop Gallery -->
+              <div class="section-container">
+                <div class="section-header text-center">
+                  <h2 class="section-title">Our Workshop</h2>
+                  <p class="section-subtitle">
+                    A glimpse inside our world-class facility where precision
+                    meets passion.
+                  </p>
+                </div>
+                <div class="about-gallery-grid">
+                  <div class="about-gallery-item large">
+                    <img
+                      src="https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?q=80&w=900"
+                      alt="Premium workshop bay"
+                      loading="lazy"
+                    />
+                    <div class="gallery-overlay">
+                      Diagnostics Bay — 8-Station Hoist Center
+                    </div>
+                  </div>
+                  <div class="about-gallery-item">
+                    <img
+                      src="https://images.unsplash.com/photo-1617886903355-9354be5893e9?q=80&w=600"
+                      alt="Engine rebuild"
+                      loading="lazy"
+                    />
+                    <div class="gallery-overlay">Engine Rebuild Lab</div>
+                  </div>
+                  <div class="about-gallery-item">
+                    <img
+                      src="https://images.unsplash.com/photo-1580273916550-e323be2ae537?q=80&w=600"
+                      alt="EV service center"
+                      loading="lazy"
+                    />
+                    <div class="gallery-overlay">EV & Hybrid Service Wing</div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- 3C. CONTACT PAGE VIEW -->
+            <section id="view-contact" class="subview hidden">
+              <!-- Contact Hero -->
+              <div class="contact-hero-section">
+                <div class="contact-hero-overlay"></div>
+                <div class="contact-hero-content">
+                  <div class="hero-badge">
+                    <span class="pulse-indicator"></span>
+                    <span>Get In Touch</span>
+                  </div>
+                  <h1 class="contact-hero-title">
+                    Let's Talk <br /><span class="gradient-text"
+                      >Automotive Excellence</span
+                    >
+                  </h1>
+                  <p class="contact-hero-subtitle">
+                    Schedule a consultation, request a quote, or visit our
+                    state-of-the-art facility. Our team is ready to deliver
+                    world-class service.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Contact Content -->
+              <div class="section-container">
+                <div class="contact-main-grid">
+                  <!-- Contact Form -->
+                  <div class="glass-card contact-form-card">
+                    <h3>Send Us a Message</h3>
+                    <p class="contact-form-subtitle">
+                      Fill out the form below and our team will respond within
+                      24 hours.
+                    </p>
+                    <form
+                      class="contact-form"
+                      id="contact-form"
+                      onsubmit="handleContactSubmit(event)"
+                    >
+                      <div class="grid-2">
+                        <div class="form-group">
+                          <label for="contact-name">Full Name</label>
+                          <div class="input-with-icon">
+                            <i data-lucide="user"></i>
+                            <input
+                              type="text"
+                              id="contact-name"
+                              placeholder="John Smith"
+                              required
+                            />
+                          </div>
+                        </div>
+                        <div class="form-group">
+                          <label for="contact-email">Email Address</label>
+                          <div class="input-with-icon">
+                            <i data-lucide="mail"></i>
+                            <input
+                              type="email"
+                              id="contact-email"
+                              placeholder="john@example.com"
+                              required
+                            />
+                          </div>
+                        </div>
+                      </div>
+                      <div class="grid-2 mt-4">
+                        <div class="form-group">
+                          <label for="contact-phone">Phone Number</label>
+                          <div class="input-with-icon">
+                            <i data-lucide="phone"></i>
+                            <input
+                              type="tel"
+                              id="contact-phone"
+                              placeholder="(408) 555-0192"
+                            />
+                          </div>
+                        </div>
+                        <div class="form-group">
+                          <label for="contact-service">Service Interest</label>
+                          <select id="contact-service" class="premium-select">
+                            <option value="">Select a service...</option>
+                            <option value="engine">
+                              Engine Repair & Diagnostics
+                            </option>
+                            <option value="brake">Brake Service</option>
+                            <option value="oil">Oil & Fluid Service</option>
+                            <option value="tire">
+                              Tire Service & Alignment
+                            </option>
+                            <option value="electrical">
+                              Electrical & EV Systems
+                            </option>
+                            <option value="general">General Inquiry</option>
+                          </select>
+                        </div>
+                      </div>
+                      <div class="form-group mt-4">
+                        <label for="contact-message">Your Message</label>
+                        <textarea
+                          id="contact-message"
+                          rows="4"
+                          placeholder="Tell us about your vehicle and what service you need..."
+                          class="premium-textarea"
+                        ></textarea>
+                      </div>
+                      <button
+                        type="submit"
+                        class="btn btn-primary btn-full mt-4"
+                      >
+                        <i data-lucide="send"></i>
+                        <span>Send Message</span>
+                      </button>
+                    </form>
+                  </div>
+
+                  <!-- Contact Info Sidebar -->
+                  <div class="contact-info-sidebar">
+                    <div class="glass-card contact-info-card">
+                      <div class="contact-info-icon">
+                        <i data-lucide="map-pin" class="text-orange"></i>
+                      </div>
+                      <h4>Workshop Location</h4>
+                      <p>
+                        1092 Industrial Way, Suite A<br />San Jose, CA 95112
+                      </p>
+                    </div>
+                    <div class="glass-card contact-info-card">
+                      <div class="contact-info-icon">
+                        <i data-lucide="clock" class="text-orange"></i>
+                      </div>
+                      <h4>Business Hours</h4>
+                      <div class="hours-list">
+                        <div class="hours-row">
+                          <span>Monday — Friday</span
+                          ><span>8:00 AM — 6:00 PM</span>
+                        </div>
+                        <div class="hours-row">
+                          <span>Saturday</span><span>9:00 AM — 3:00 PM</span>
+                        </div>
+                        <div class="hours-row">
+                          <span>Sunday</span
+                          ><span class="text-muted">Closed</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="glass-card contact-info-card">
+                      <div class="contact-info-icon">
+                        <i data-lucide="phone" class="text-orange"></i>
+                      </div>
+                      <h4>Direct Lines</h4>
+                      <p class="contact-detail-line">
+                        <strong>Main:</strong> (408) 555-0100
+                      </p>
+                      <p class="contact-detail-line">
+                        <strong>Service:</strong> (408) 555-0105
+                      </p>
+                      <p class="contact-detail-line">
+                        <strong>Email:</strong> info@ikramautomotive.com
+                      </p>
+                    </div>
+                    <div class="glass-card contact-info-card">
+                      <div class="contact-info-icon">
+                        <i data-lucide="share-2" class="text-orange"></i>
+                      </div>
+                      <h4>Follow Us</h4>
+                      <div class="contact-social-row">
+                        <a href="#" class="social-link-btn"
+                          ><i data-lucide="instagram"></i
+                        ></a>
+                        <a href="#" class="social-link-btn"
+                          ><i data-lucide="twitter"></i
+                        ></a>
+                        <a href="#" class="social-link-btn"
+                          ><i data-lucide="youtube"></i
+                        ></a>
+                        <a href="#" class="social-link-btn"
+                          ><i data-lucide="facebook"></i
+                        ></a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Map Section -->
+              <div class="contact-map-section">
+                <div class="contact-map-overlay"></div>
+                <iframe
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3172.332!2d-121.8906!3d37.3382!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzfCsDIwJzE3LjUiTiAxMjHCsDUzJzI2LjIiVw!5e0!3m2!1sen!2sus!4v1"
+                  width="100%"
+                  height="450"
+                  style="
+                    border: 0;
+                    filter: grayscale(80%) invert(92%) contrast(83%);
+                  "
+                  allowfullscreen=""
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                ></iframe>
+              </div>
+
+              <!-- CTA Section -->
+              <div class="section-container">
+                <div class="contact-cta-banner glass-card">
+                  <div class="cta-content">
+                    <h2>Ready to Experience Premium Service?</h2>
+                    <p>
+                      Book your appointment today and discover why discerning
+                      car owners trust Ikram Automotive.
+                    </p>
+                  </div>
+                  <div class="cta-actions">
+                    <button
+                      class="btn btn-primary btn-lg"
+                      onclick="switchView('services')"
+                    >
+                      <i data-lucide="arrow-right"></i>
+                      <span>View Our Services</span>
+                    </button>
+                    <button
+                      class="btn btn-outline btn-lg"
+                      onclick="switchView('tracking')"
+                    >
+                      <i data-lucide="search"></i>
+                      <span>Track Your Order</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- 2. SERVICES PAGE VIEW -->
+            <section id="view-services" class="subview hidden">
+              <div class="view-header-block">
+                <h1 class="view-title">Precision Services Catalog</h1>
+                <p class="view-subtitle">
+                  Explore our elite tuning, diagnostics, and repairs menu. Every
+                  service comes with fully integrated digital worklogs.
+                </p>
+                <div class="category-tabs">
+                  <button class="cat-tab active" data-category="all">
+                    All Services
+                  </button>
+                  <button class="cat-tab" data-category="diagnostics">
+                    Diagnostics & ECU
+                  </button>
+                  <button class="cat-tab" data-category="powertrain">
+                    Powertrain & Mechanical
+                  </button>
+                  <button class="cat-tab" data-category="chassis">
+                    Chassis & Braking
+                  </button>
+                  <button class="cat-tab" data-category="ev">
+                    EV / Electrical
+                  </button>
+                </div>
+              </div>
+
+              <div class="section-container">
+                <div class="grid-3" id="services-grid">
+                  <!-- Populated dynamically by JS -->
+                </div>
+              </div>
+            </section>
+
+            <!-- 3. CUSTOMER ORDER TRACKING PAGE VIEW -->
+            <section id="view-tracking" class="subview hidden">
+              <div class="view-header-block">
+                <h1 class="view-title">Live Automotive Service Tracker</h1>
+                <p class="view-subtitle">
+                  Verify repair status, view telemetry files, download digital
+                  receipts, and view live feedback from your master technician.
+                </p>
+              </div>
+
+              <div class="tracking-search-section glass-card">
+                <div class="search-box-row">
+                  <div class="input-with-icon">
+                    <i data-lucide="hash"></i>
+                    <input
+                      type="text"
+                      id="tracking-input"
+                      placeholder="Enter Order ID (e.g. IK-3001, IK-3002, IK-3003...)"
+                      value="IK-3001"
+                    />
+                  </div>
+                  <button
+                    class="btn btn-primary"
+                    onclick="executeTrackingSearch()"
+                  >
+                    <i data-lucide="compass"></i>
+                    <span>Query Fleet Tracker</span>
+                  </button>
+                </div>
+                <p class="tracking-helper text-center">
+                  Demo IDs to test: <strong>IK-3001</strong>,
+                  <strong>IK-3002</strong>, <strong>IK-3003</strong>,
+                  <strong>IK-3004</strong>, <strong>IK-3005</strong>,
+                  <strong>IK-3006</strong>
+                </p>
+              </div>
+
+              <!-- TRACKING CONTENT CONTAINER (Stateful) -->
+              <div id="tracking-result-box" class="section-container hidden">
+                <!-- Populated dynamically by JS -->
+              </div>
+            </section>
+          </main>
+
+          <!-- PUBLIC FOOTER -->
+          <footer class="public-footer">
+            <div class="footer-grid">
+              <div class="footer-brand">
+                <div class="brand-logo">
+                  <i data-lucide="gauge" class="logo-accent"></i>
+                  <span>IKRAM<span class="accent-text">AUTOMOTIVE</span></span>
+                </div>
+                <p class="brand-tagline">
+                  Providing Silicon-Valley grade tech, transparency, and
+                  mechanical mastery for collectors and drivers worldwide.
+                </p>
+                <div class="social-icons">
+                  <a href="#"><i data-lucide="instagram"></i></a>
+                  <a href="#"><i data-lucide="twitter"></i></a>
+                  <a href="#"><i data-lucide="youtube"></i></a>
+                  <a href="#"><i data-lucide="shield-alert"></i></a>
+                </div>
+              </div>
+              <div>
+                <h4>Workshop Location</h4>
+                <p class="footer-detail-text">
+                  1092 Industrial Way, Suite A<br />San Jose, CA 95112
+                </p>
+                <p class="footer-detail-text">
+                  Mon - Fri: 8:00 AM - 6:00 PM<br />Sat: 9:00 AM - 3:00 PM
+                </p>
+              </div>
+              <div>
+                <h4>Client Portals</h4>
+                <ul class="footer-links-list">
+                  <li>
+                    <a href="#" onclick="switchView('tracking')"
+                      >Track My Repair</a
+                    >
+                  </li>
+                  <li>
+                    <a href="#" onclick="switchView('services')"
+                      >Our Performance Menu</a
+                    >
+                  </li>
+                  <li>
+                    <a href="#" onclick="switchView('about')"
+                      >About Ikram Automotive</a
+                    >
+                  </li>
+                  <li>
+                    <a href="#" onclick="switchView('contact')">Contact Us</a>
+                  </li>
+                  <li>
+                    <a href="#" onclick="switchView('login')"
+                      >Employee Hub Login</a
+                    >
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div class="footer-copyright">
+              <span
+                >© 2026 Ikram Automotive Technologies Inc. All rights
+                reserved.</span
+              >
+              <div class="footer-legal-links">
+                <a href="#">Terms of Diagnostics</a>
+                <a href="#">Privacy Policy</a>
+              </div>
+            </div>
+          </footer>
+        </div>
+
+        <!-- 4. LOGIN PAGE VIEW (Split Screen Layout - No Header/Footer Wrapper) -->
+        <div id="view-login" class="view-layout hidden login-split-screen">
+          <div class="login-left-banner">
+            <div class="banner-overlay"></div>
+            <div class="technical-wireframe">
+              <div class="tech-grid"></div>
+              <div class="scan-line"></div>
+              <div class="tech-telemetry-text">
+                <div>SYS_STATUS: ONLINE</div>
+                <div>DIAG_PORT: 8080/OBD-III</div>
+                <div>ENCRYPT: TLS_1.3_AES_256</div>
+                <div>BAUD_RATE: 115200 bps</div>
+              </div>
+            </div>
+            <div class="banner-bottom-text">
+              <h3>Precision Diagnostics Engine</h3>
+              <p>
+                Access the proprietary Ikram Automotive workshop management
+                network.
+              </p>
+            </div>
+          </div>
+          <div class="login-right-content">
+            <div class="login-box glass-card">
+              <div class="login-header text-center">
+                <div class="login-logo" onclick="switchView('landing')">
+                  <i data-lucide="gauge" class="logo-accent"></i>
+                  <span>IKRAM<span class="accent-text">PORTAL</span></span>
+                </div>
+                <h2>Welcome back</h2>
+                <p>Sign in to your staff or admin workshop space.</p>
+              </div>
+              <form
+                id="login-form"
+                class="login-form"
+                onsubmit="handleLogin(event)"
+              >
+                <div class="form-group">
+                  <label for="login-email">Authorized Email</label>
+                  <div class="input-with-icon">
+                    <i data-lucide="mail"></i>
+                    <input
+                      type="email"
+                      id="login-email"
+                      required
+                      placeholder="name@ikramautomotive.com"
+                      value="admin@ikramautomotive.com"
+                    />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="login-password">Access Passcode</label>
+                  <div class="input-with-icon">
+                    <i data-lucide="lock"></i>
+                    <input
+                      type="password"
+                      id="login-password"
+                      required
+                      placeholder="••••••••"
+                      value="password"
+                    />
+                  </div>
+                </div>
+                <div class="form-remember-row">
+                  <label class="checkbox-container">
+                    <input type="checkbox" checked />
+                    <span class="checkmark"></span>
+                    Keep this terminal remembered
+                  </label>
+                  <a href="#" class="forgot-pwd">Forgot security key?</a>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">
+                  <span>Authenticate Terminal</span>
+                  <i data-lucide="key-round"></i>
+                </button>
+              </form>
+              <div class="login-footer text-center">
+                <p>For credentials troubleshooting, contact Operations Team.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- INTERNAL PORTAL LAYOUT (Sidebar & Header wrapper for Admin views) -->
+        <div id="internal-layout" class="view-layout">
+          <!-- SIDEBAR NAVIGATION -->
+          <aside class="sidebar">
+            <div class="sidebar-brand" onclick="switchView('landing')">
+              <i data-lucide="gauge" class="logo-accent"></i>
+              <span>IKRAM<span class="accent-text">OS</span></span>
+            </div>
+
+            <div class="sidebar-user">
+              <div class="user-avatar">
+                <i data-lucide="user-cog" class="avatar-icon"></i>
+                <span class="user-status-dot"></span>
+              </div>
+              <div class="user-info">
+                <span class="user-name">Alex Mercer</span>
+                <span class="user-role">Operations Manager</span>
+              </div>
+            </div>
+
+            <nav class="sidebar-nav">
+              <span class="sidebar-section-title">Management</span>
+              <a
+                href="#"
+                class="sidebar-link active"
+                data-view="admin-dashboard"
+              >
+                <i data-lucide="layout-dashboard"></i>
+                <span>Operations Dashboard</span>
+              </a>
+              <a href="#" class="sidebar-link" data-view="customer-mgmt">
+                <i data-lucide="users"></i>
+                <span>Customers & Fleet</span>
+              </a>
+              <a href="#" class="sidebar-link" data-view="order-mgmt">
+                <i data-lucide="kanban-square"></i>
+                <span>Job Kanban Board</span>
+                <span class="nav-badge" id="sidebar-order-badge">0</span>
+              </a>
+
+              <span class="sidebar-section-title">Technical Space</span>
+              <a href="#" class="sidebar-link" data-view="mechanic-dashboard">
+                <i data-lucide="wrench"></i>
+                <span>Mechanic Workspace</span>
+              </a>
+              <a href="#" class="sidebar-link" data-view="analytics">
+                <i data-lucide="trending-up"></i>
+                <span>Analytics & Reports</span>
+              </a>
+            </nav>
+
+            <div class="sidebar-footer">
+              <button class="btn-logout" onclick="switchView('landing')">
+                <i data-lucide="log-out"></i>
+                <span>Exit System Portal</span>
+              </button>
+            </div>
+          </aside>
+
+          <!-- MAIN WORKSPACE -->
+          <div class="workspace-main">
+            <!-- WORKSPACE TOPHEADER -->
+            <header class="workspace-header">
+              <div class="header-search">
+                <i data-lucide="search"></i>
+                <input
+                  type="text"
+                  placeholder="Search orders, customers, vehicle VINs or parts..."
+                  id="workspace-search-bar"
+                  onkeyup="handleWorkspaceSearch()"
+                />
+              </div>
+              <div class="header-actions">
+                <button
+                  class="header-icon-btn"
+                  onclick="toggleNotifications()"
+                  id="notification-trigger"
+                >
+                  <i data-lucide="bell"></i>
+                  <span class="notification-indicator" id="notif-badge">3</span>
+                </button>
+                <div class="header-divider"></div>
+                <button
+                  class="btn btn-primary btn-sm"
+                  onclick="openCreateOrderModal()"
+                >
+                  <i data-lucide="plus"></i>
+                  <span>Create Work Order</span>
+                </button>
+              </div>
+
+              <!-- NOTIFICATION SYSTEM PANEL -->
+              <div id="notifications-panel" class="notifications-panel hidden">
+                <div class="notif-header">
+                  <h3>Real-time Alerts</h3>
+                  <button onclick="markAllNotificationsRead()" class="btn-text">
+                    Clear all
+                  </button>
+                </div>
+                <div class="notif-list" id="notif-list-container">
+                  <!-- Populated dynamically by JS -->
+                </div>
+              </div>
+            </header>
+
+            <!-- INTERNAL VIEWS CONTAINERS -->
+            <div class="workspace-content">
+              <!-- 5. ADMIN DASHBOARD VIEW -->
+              <section id="view-admin-dashboard" class="subview">
+                <div class="workspace-title-row">
+                  <div>
+                    <h1 class="view-title">Operations Console</h1>
+                    <p class="view-subtitle">
+                      Live workshop indicators, dynamic mechanic queues, and
+                      diagnostic throughput.
+                    </p>
+                  </div>
+                  <div class="view-actions">
+                    <div class="time-range-picker">
+                      <button class="time-picker-btn active">Live</button>
+                      <button class="time-picker-btn">Today</button>
+                      <button class="time-picker-btn">Month</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Dashboard KPI Grid -->
+                <div class="grid-4 mb-6">
+                  <div class="glass-card kpi-card">
+                    <div class="kpi-header">
+                      <span class="kpi-title">Monthly Revenue</span>
+                      <div class="kpi-icon-wrapper bg-orange-soft text-orange">
+                        <i data-lucide="dollar-sign"></i>
+                      </div>
+                    </div>
+                    <div class="kpi-value" id="kpi-revenue">$0.00</div>
+                    <div class="kpi-delta text-green">
+                      <i data-lucide="arrow-up-right"></i>
+                      <span>+18.4% compared to last month</span>
+                    </div>
+                  </div>
+                  <div class="glass-card kpi-card">
+                    <div class="kpi-header">
+                      <span class="kpi-title">Active Repair Orders</span>
+                      <div class="kpi-icon-wrapper bg-blue-soft text-blue">
+                        <i data-lucide="activity"></i>
+                      </div>
+                    </div>
+                    <div class="kpi-value" id="kpi-active-orders">0</div>
+                    <div class="kpi-delta text-orange">
+                      <i data-lucide="arrow-up-right"></i>
+                      <span id="kpi-active-bays-label"
+                        >4 diagnostic bays occupied</span
+                      >
+                    </div>
+                  </div>
+                  <div class="glass-card kpi-card">
+                    <div class="kpi-header">
+                      <span class="kpi-title">Average Diagnostics Speed</span>
+                      <div class="kpi-icon-wrapper bg-purple-soft text-purple">
+                        <i data-lucide="hourglass"></i>
+                      </div>
+                    </div>
+                    <div class="kpi-value">1.8 hrs</div>
+                    <div class="kpi-delta text-green">
+                      <i data-lucide="arrow-down-right"></i>
+                      <span>-22% reduction in diagnostic delays</span>
+                    </div>
+                  </div>
+                  <div class="glass-card kpi-card">
+                    <div class="kpi-header">
+                      <span class="kpi-title">Customer Satisfaction Index</span>
+                      <div class="kpi-icon-wrapper bg-green-soft text-green">
+                        <i data-lucide="smile"></i>
+                      </div>
+                    </div>
+                    <div class="kpi-value">98.2%</div>
+                    <div class="kpi-delta text-green">
+                      <i data-lucide="arrow-up-right"></i>
+                      <span>+1.2% over previous quarter</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Bento Grid Rows -->
+                <div class="bento-grid-2-1">
+                  <!-- Main Revenue Area Chart -->
+                  <div class="glass-card bento-card">
+                    <div class="card-header">
+                      <div>
+                        <h3>Financial Telemetry</h3>
+                        <p>
+                          Real-time shop service output versus materials
+                          expenses.
+                        </p>
+                      </div>
+                      <div class="card-actions">
+                        <span class="badge badge-outline">Live Sync</span>
+                      </div>
+                    </div>
+                    <div class="chart-container-large">
+                      <canvas id="adminRevenueChart"></canvas>
+                    </div>
+                  </div>
+
+                  <!-- Diagnostic Bays Live HUD -->
+                  <div class="glass-card bento-card">
+                    <div class="card-header">
+                      <div>
+                        <h3>Bay Allocation Monitor</h3>
+                        <p>
+                          Telemetry stats from high-performance hoists & dyno
+                          bays.
+                        </p>
+                      </div>
+                    </div>
+                    <div class="bay-hud-list" id="bay-hud-container">
+                      <!-- Dynamically generated live bays list -->
+                    </div>
+                  </div>
+                </div>
+
+                <div class="grid-2 mt-6">
+                  <!-- Recent Active Tickets Table -->
+                  <div class="glass-card bento-card">
+                    <div class="card-header">
+                      <div>
+                        <h3>High-Priority Repair Logs</h3>
+                        <p>
+                          Jobs requiring immediate attention or client approval.
+                        </p>
+                      </div>
+                      <button
+                        class="btn btn-outline btn-sm"
+                        onclick="switchSidebarView('order-mgmt')"
+                      >
+                        Open Kanban
+                      </button>
+                    </div>
+                    <div class="table-container">
+                      <table class="premium-table">
+                        <thead>
+                          <tr>
+                            <th>Order ID</th>
+                            <th>Vehicle</th>
+                            <th>Assigned Mechanic</th>
+                            <th>Diagnostic Status</th>
+                            <th>Priority</th>
+                          </tr>
+                        </thead>
+                        <tbody id="dashboard-urgent-orders">
+                          <!-- Dynamic rows of urgent orders -->
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+
+                  <!-- Mechanic Throughput and Analytics -->
+                  <div class="glass-card bento-card">
+                    <div class="card-header">
+                      <div>
+                        <h3>Mechanic Queue Efficiency</h3>
+                        <p>
+                          Current productivity index, completed diagnostics, and
+                          labor tracking.
+                        </p>
+                      </div>
+                      <button
+                        class="btn btn-outline btn-sm"
+                        onclick="switchSidebarView('analytics')"
+                      >
+                        View Reports
+                      </button>
+                    </div>
+                    <div
+                      class="mechanic-efficiency-list"
+                      id="dashboard-mechanics-efficiency"
+                    >
+                      <!-- Dynamically populated via JS -->
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <!-- 6. CUSTOMER MANAGEMENT VIEW -->
+              <section id="view-customer-mgmt" class="subview hidden">
+                <div class="workspace-title-row">
+                  <div>
+                    <h1 class="view-title">Customers & Fleet Operations</h1>
+                    <p class="view-subtitle">
+                      Monitor collector profiles, registered vehicle details,
+                      service invoice logs, and tech diagnostics.
+                    </p>
+                  </div>
+                  <button
+                    class="btn btn-primary"
+                    onclick="openCreateCustomerModal()"
+                  >
+                    <i data-lucide="user-plus"></i>
+                    <span>Register New Client</span>
+                  </button>
+                </div>
+
+                <!-- Filters Header -->
+                <div class="table-actions-row glass-card">
+                  <div class="search-input-wrap">
+                    <i data-lucide="search"></i>
+                    <input
+                      type="text"
+                      placeholder="Filter customer name, email or phone..."
+                      id="customer-table-filter"
+                      onkeyup="filterCustomerTable()"
+                    />
+                  </div>
+                  <div class="filter-dropdowns">
+                    <select
+                      class="premium-select"
+                      id="customer-car-filter"
+                      onchange="filterCustomerTable()"
+                    >
+                      <option value="all">All Brands</option>
+                      <option value="Porsche">Porsche</option>
+                      <option value="Tesla">Tesla</option>
+                      <option value="Audi">Audi</option>
+                      <option value="BMW">BMW</option>
+                      <option value="Mercedes-Benz">Mercedes-Benz</option>
+                    </select>
+                    <span class="results-count" id="customer-results-count"
+                      >Showing 0 Clients</span
+                    >
+                  </div>
+                </div>
+
+                <!-- Customers Main Grid & Table -->
+                <div class="customer-layout-split mt-4">
+                  <div class="glass-card table-card">
+                    <div class="table-container">
+                      <table class="premium-table" id="customer-data-table">
+                        <thead>
+                          <tr>
+                            <th>Client Name</th>
+                            <th>Registered Vehicles</th>
+                            <th>Contact Email</th>
+                            <th>Total Spend</th>
+                            <th>Status</th>
+                          </tr>
+                        </thead>
+                        <tbody id="customers-list-rows">
+                          <!-- Dynamic Rows -->
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+
+                  <!-- Customer Mini Profiler HUD -->
+                  <div
+                    class="glass-card customer-hud-panel"
+                    id="customer-details-card"
+                  >
+                    <div class="empty-state-card">
+                      <i data-lucide="user-check"></i>
+                      <h4>
+                        Select a client profile to view detailed history, active
+                        OBD-III fault codes, and historical service receipts.
+                      </h4>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <!-- 7. ORDER MANAGEMENT (KANBAN BOARD) VIEW -->
+              <section id="view-order-mgmt" class="subview hidden">
+                <div class="workspace-title-row">
+                  <div>
+                    <h1 class="view-title">Active Repair Pipelines</h1>
+                    <p class="view-subtitle">
+                      Drag-and-drop or select tickets to change service status,
+                      allocate mechanics, or update priority queues.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Kanban Columns Grid -->
+                <div class="kanban-board-container">
+                  <!-- COLUMN: PENDING (New Orders) -->
+                  <div class="kanban-column" data-status="Pending">
+                    <div class="kanban-column-header">
+                      <div class="column-title-row">
+                        <span class="status-indicator-grey"></span>
+                        <h3>Intake Queue</h3>
+                      </div>
+                      <span class="column-count-badge" id="count-pending"
+                        >0</span
+                      >
+                    </div>
+                    <div class="kanban-cards-wrapper" id="column-pending"></div>
+                  </div>
+
+                  <!-- COLUMN: DIAGNOSING -->
+                  <div class="kanban-column" data-status="Diagnosing">
+                    <div class="kanban-column-header">
+                      <div class="column-title-row">
+                        <span class="status-indicator-purple"></span>
+                        <h3>Active Diagnostics</h3>
+                      </div>
+                      <span class="column-count-badge" id="count-diagnosing"
+                        >0</span
+                      >
+                    </div>
+                    <div
+                      class="kanban-cards-wrapper"
+                      id="column-diagnosing"
+                    ></div>
+                  </div>
+
+                  <!-- COLUMN: REPAIR IN PROGRESS -->
+                  <div class="kanban-column" data-status="Repair In Progress">
+                    <div class="kanban-column-header">
+                      <div class="column-title-row">
+                        <span class="status-indicator-orange"></span>
+                        <h3>Service In Progress</h3>
+                      </div>
+                      <span class="column-count-badge" id="count-in-progress"
+                        >0</span
+                      >
+                    </div>
+                    <div
+                      class="kanban-cards-wrapper"
+                      id="column-in-progress"
+                    ></div>
+                  </div>
+
+                  <!-- COLUMN: WAITING FOR PARTS -->
+                  <div class="kanban-column" data-status="Waiting for Parts">
+                    <div class="kanban-column-header">
+                      <div class="column-title-row">
+                        <span class="status-indicator-red"></span>
+                        <h3>Waiting for Parts</h3>
+                      </div>
+                      <span class="column-count-badge" id="count-waiting-parts"
+                        >0</span
+                      >
+                    </div>
+                    <div
+                      class="kanban-cards-wrapper"
+                      id="column-waiting-parts"
+                    ></div>
+                  </div>
+
+                  <!-- COLUMN: COMPLETED -->
+                  <div class="kanban-column" data-status="Completed">
+                    <div class="kanban-column-header">
+                      <div class="column-title-row">
+                        <span class="status-indicator-green"></span>
+                        <h3>QA & Diagnostics Clear</h3>
+                      </div>
+                      <span class="column-count-badge" id="count-completed"
+                        >0</span
+                      >
+                    </div>
+                    <div
+                      class="kanban-cards-wrapper"
+                      id="column-completed"
+                    ></div>
+                  </div>
+
+                  <!-- COLUMN: DELIVERED -->
+                  <div class="kanban-column" data-status="Delivered">
+                    <div class="kanban-column-header">
+                      <div class="column-title-row">
+                        <span class="status-indicator-blue"></span>
+                        <h3>Ready / Delivered</h3>
+                      </div>
+                      <span class="column-count-badge" id="count-delivered"
+                        >0</span
+                      >
+                    </div>
+                    <div
+                      class="kanban-cards-wrapper"
+                      id="column-delivered"
+                    ></div>
+                  </div>
+                </div>
+              </section>
+
+              <!-- 8. MECHANIC WORKFLOW VIEW -->
+              <section id="view-mechanic-dashboard" class="subview hidden">
+                <div class="workspace-title-row">
+                  <div>
+                    <h1 class="view-title">Technician Terminal Workstation</h1>
+                    <p class="view-subtitle">
+                      Access detailed wiring schematics, log vehicle OBD
+                      diagnostics, check out replacement parts, and track billed
+                      labor.
+                    </p>
+                  </div>
+                  <div class="view-actions">
+                    <select
+                      class="premium-select select-mechanic-switch"
+                      id="mechanic-selector-switch"
+                      onchange="changeActiveMechanic()"
+                    >
+                      <!-- Populated via JS -->
+                    </select>
+                  </div>
+                </div>
+
+                <div class="mechanic-workspace-grid">
+                  <!-- Assigned Jobs Queue -->
+                  <div class="glass-card mech-list-card">
+                    <div class="card-header">
+                      <h3>My Allocated Service Orders</h3>
+                    </div>
+                    <div class="mech-jobs-list" id="mechanic-jobs-list">
+                      <!-- Dynamically generated list -->
+                    </div>
+                  </div>
+
+                  <!-- Selected Active Repair Details (The HUD) -->
+                  <div
+                    class="glass-card mech-detail-card"
+                    id="mechanic-active-hud"
+                  >
+                    <!-- Populated dynamically via JS -->
+                  </div>
+
+                  <!-- Interactive OBD-II Terminal & Labor Tracker -->
+                  <div class="mech-tools-panel">
+                    <!-- LABOR TIMER STOPWATCH -->
+                    <div class="glass-card tools-inner-card mb-4 text-center">
+                      <h3 class="tool-title">
+                        <i data-lucide="timer"></i> Digital Labor Billing Clock
+                      </h3>
+                      <div class="timer-display" id="labor-timer">00:00:00</div>
+                      <div class="timer-controls mt-4">
+                        <button
+                          class="btn btn-outline btn-sm"
+                          id="btn-timer-toggle"
+                          onclick="toggleLaborTimer()"
+                        >
+                          Start Billable Labor
+                        </button>
+                        <button
+                          class="btn btn-outline btn-sm btn-red"
+                          id="btn-timer-reset"
+                          onclick="resetLaborTimer()"
+                          disabled
+                        >
+                          Stop & Reset
+                        </button>
+                      </div>
+                    </div>
+
+                    <!-- REAL OBD DIAGNOSTICS LOG SIMULATOR -->
+                    <div
+                      class="glass-card tools-inner-card obd-diagnostics-simulator"
+                    >
+                      <h3 class="tool-title">
+                        <i data-lucide="cpu"></i> OBD-III ECU Logger
+                      </h3>
+                      <div class="obd-console-output" id="obd-terminal-logs">
+                        [SYSTEM READY] - Awaiting connection to vehicle OBD
+                        port...
+                      </div>
+                      <button
+                        class="btn btn-primary btn-sm btn-full mt-4"
+                        id="btn-obd-scan"
+                        onclick="simulateOBDScan()"
+                      >
+                        <i data-lucide="terminal"></i>
+                        <span>Execute Vehicle Telemetry Pull</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <!-- 9. ANALYTICS & REPORTS VIEW -->
+              <section id="view-analytics" class="subview hidden">
+                <div class="workspace-title-row">
+                  <div>
+                    <h1 class="view-title">
+                      Intelligence & Diagnostics Analytics
+                    </h1>
+                    <p class="view-subtitle">
+                      Deep dive statistics on performance margins, repair
+                      bottlenecks, parts burn-down, and tech logs.
+                    </p>
+                  </div>
+                  <div class="view-actions">
+                    <button
+                      class="btn btn-outline btn-sm"
+                      onclick="exportAnalyticsReport()"
+                    >
+                      <i data-lucide="download"></i>
+                      <span>Download Performance Report</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Analytics Cards Bento Grid -->
+                <div class="grid-3 mb-6">
+                  <div class="glass-card metric-chart-card">
+                    <div class="chart-header">
+                      <h3>Monthly Work Output Share</h3>
+                    </div>
+                    <div class="chart-container-medium">
+                      <canvas id="analyticsCategoryChart"></canvas>
+                    </div>
+                  </div>
+                  <div class="glass-card metric-chart-card">
+                    <div class="chart-header">
+                      <h3>Daily Service Order Trends</h3>
+                    </div>
+                    <div class="chart-container-medium">
+                      <canvas id="analyticsTrendChart"></canvas>
+                    </div>
+                  </div>
+                  <div class="glass-card metric-chart-card">
+                    <div class="chart-header">
+                      <h3>Technician Dispatch Efficiency</h3>
+                    </div>
+                    <div class="chart-container-medium">
+                      <canvas id="analyticsMechanicsChart"></canvas>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="grid-2">
+                  <div class="glass-card bento-card">
+                    <div class="card-header">
+                      <h3>Telemetry Diagnostic Precision</h3>
+                      <p>
+                        Percentage of tickets completed without post-service
+                        callbacks.
+                      </p>
+                    </div>
+                    <div class="table-container">
+                      <table class="premium-table">
+                        <thead>
+                          <tr>
+                            <th>Technician</th>
+                            <th>System Specialty</th>
+                            <th>Average Fix Duration</th>
+                            <th>Callback Margin</th>
+                            <th>NPS Contribution</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td>Alex Mercer</td>
+                            <td>Forced Induction Systems</td>
+                            <td>2.2 hrs</td>
+                            <td class="text-green">0.4%</td>
+                            <td class="text-green">99.1%</td>
+                          </tr>
+                          <tr>
+                            <td>Marcus Vance</td>
+                            <td>High Voltage Hybrid/EV</td>
+                            <td>1.9 hrs</td>
+                            <td class="text-green">0.8%</td>
+                            <td class="text-green">97.8%</td>
+                          </tr>
+                          <tr>
+                            <td>Lucas Sterling</td>
+                            <td>Dual-Clutch Transmission</td>
+                            <td>3.5 hrs</td>
+                            <td class="text-orange">1.2%</td>
+                            <td class="text-green">96.5%</td>
+                          </tr>
+                          <tr>
+                            <td>Elena Thorne</td>
+                            <td>Suspension & Chassis Tuning</td>
+                            <td>1.5 hrs</td>
+                            <td class="text-green">0.2%</td>
+                            <td class="text-green">98.9%</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                  <div class="glass-card bento-card">
+                    <div class="card-header">
+                      <h3>Vehicle Volume by Manufacturer</h3>
+                      <p>
+                        Tracking the highest density brands currently serviced.
+                      </p>
+                    </div>
+                    <div
+                      class="brand-bar-distribution"
+                      id="brand-distribution-bars"
+                    >
+                      <!-- Populated dynamically via JS -->
+                    </div>
+                  </div>
+                </div>
+              </section>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 11. DYNAMIC MODALS -->
+
+    <!-- Modal: CREATE WORK ORDER -->
+    <div id="modal-create-order" class="modal-overlay hidden">
+      <div class="modal-card glass-card">
+        <div class="modal-header">
+          <h2>Generate Diagnostic Work Order</h2>
+          <button class="close-modal-btn" onclick="closeCreateOrderModal()">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+        <form id="create-order-form" onsubmit="handleCreateOrder(event)">
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="order-customer">Select Registered Client</label>
+              <select id="order-customer" required class="premium-select">
+                <!-- Populated via JS -->
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="order-vehicle">Vehicle</label>
+              <input
+                type="text"
+                id="order-vehicle"
+                required
+                placeholder="e.g. 2022 Porsche 911 GT3"
+                class="premium-input"
+              />
+            </div>
+          </div>
+          <div class="grid-2 mt-4">
+            <div class="form-group">
+              <label for="order-service">Service Action</label>
+              <select id="order-service" required class="premium-select">
+                <option value="Engine Diagnostics & Repair">
+                  Engine Diagnostics & Repair
+                </option>
+                <option value="Precision Oil & Fluid Service">
+                  Precision Oil & Fluid Service
+                </option>
+                <option value="Performance Braking Systems">
+                  Performance Braking Systems
+                </option>
+                <option value="Advanced Electronic Diagnostics">
+                  Advanced Electronic Diagnostics
+                </option>
+                <option value="Dual-Clutch & Manual Transmission Overhaul">
+                  Dual-Clutch & Manual Transmission Overhaul
+                </option>
+                <option value="EV Battery & Electrical Systems Diagnostics">
+                  EV Battery & Electrical Systems Diagnostics
+                </option>
+                <option value="High-Speed Tire Balancing & Alignment">
+                  High-Speed Tire Balancing & Alignment
+                </option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="order-mechanic">Allocate Master Technician</label>
+              <select id="order-mechanic" required class="premium-select">
+                <!-- Populated via JS -->
+              </select>
+            </div>
+          </div>
+          <div class="grid-2 mt-4">
+            <div class="form-group">
+              <label for="order-priority">Service Queue Priority</label>
+              <select id="order-priority" required class="premium-select">
+                <option value="Standard">Standard</option>
+                <option value="Scheduled">Scheduled</option>
+                <option value="Urgent">Urgent</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="order-price">Agreed Budget Quote ($)</label>
+              <input
+                type="number"
+                id="order-price"
+                required
+                placeholder="e.g. 450"
+                class="premium-input"
+              />
+            </div>
+          </div>
+          <div class="form-group mt-4">
+            <label for="order-notes"
+              >Diagnostic Request & Initial Client Intake Comments</label
+            >
+            <textarea
+              id="order-notes"
+              rows="3"
+              placeholder="Describe mechanical fault codes, rattle frequencies, engine temperature variations..."
+              class="premium-textarea"
+            ></textarea>
+          </div>
+          <div class="modal-actions-row mt-6">
+            <button
+              type="button"
+              class="btn btn-outline"
+              onclick="closeCreateOrderModal()"
+            >
+              Cancel
+            </button>
+            <button type="submit" class="btn btn-primary">
+              Dispatch Work Order
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal: REGISTER CLIENT -->
+    <div id="modal-create-customer" class="modal-overlay hidden">
+      <div class="modal-card glass-card">
+        <div class="modal-header">
+          <h2>Register New Client Profile</h2>
+          <button class="close-modal-btn" onclick="closeCreateCustomerModal()">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+        <form id="create-customer-form" onsubmit="handleCreateCustomer(event)">
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="cust-name">Client Full Name</label>
+              <input
+                type="text"
+                id="cust-name"
+                required
+                placeholder="Sarah Jenkins"
+                class="premium-input"
+              />
+            </div>
+            <div class="form-group">
+              <label for="cust-email">Contact Email</label>
+              <input
+                type="email"
+                id="cust-email"
+                required
+                placeholder="sarah.j@gmail.com"
+                class="premium-input"
+              />
+            </div>
+          </div>
+          <div class="grid-2 mt-4">
+            <div class="form-group">
+              <label for="cust-phone">Cell Phone</label>
+              <input
+                type="text"
+                id="cust-phone"
+                required
+                placeholder="(408) 555-0192"
+                class="premium-input"
+              />
+            </div>
+            <div class="form-group">
+              <label for="cust-vehicle">Initial Registered Vehicle</label>
+              <input
+                type="text"
+                id="cust-vehicle"
+                required
+                placeholder="e.g. 2021 Porsche Carrera 4S"
+                class="premium-input"
+              />
+            </div>
+          </div>
+          <div class="modal-actions-row mt-6">
+            <button
+              type="button"
+              class="btn btn-outline"
+              onclick="closeCreateCustomerModal()"
+            >
+              Cancel
+            </button>
+            <button type="submit" class="btn btn-primary">
+              Create Client Account
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- App core script -->
+    <script src="js/app.js"></script>
+  </body>
+</html>
